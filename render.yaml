@@ -1,0 +1,35 @@
+# Render blueprint for the DisasterConnect backend.
+# In Render: New → Blueprint → connect this repo. It reads this file.
+# Fill the env vars marked sync:false in the dashboard after the service is created.
+services:
+  - type: web
+    name: disasterconnect-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CLIENT_URL
+        sync: false      # e.g. https://disasterconnect.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: OPENAI_API_KEY
+        sync: false      # optional — leave blank to use the heuristic fallback

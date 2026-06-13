@@ -15,6 +15,13 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   decimalNumbers: true,
+  // Hosted MySQL providers (Aiven, TiDB Cloud, etc.) require TLS.
+  // Set DB_SSL=true in production. DB_SSL_CA can hold the provider's CA cert.
+  ...(process.env.DB_SSL === 'true' && {
+    ssl: process.env.DB_SSL_CA
+      ? { ca: process.env.DB_SSL_CA }
+      : { rejectUnauthorized: true },
+  }),
 });
 
 export async function assertDbConnection() {

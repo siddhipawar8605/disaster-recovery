@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Env
+.env
+**/.env
+*.local
+
+# Build output
+dist/
+**/dist/
+
+# Uploads (keep the folder, ignore contents)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs & misc
+*.log
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings
+.claude/
